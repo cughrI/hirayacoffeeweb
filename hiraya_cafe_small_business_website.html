@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hiraya Cafe | Where Every Sip Sparks a Dream</title>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome for crisp UI & Cafe Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#2C1E16',
+            roast: '#432E22',
+            cream: '#FAF6F0',
+            latte: '#F2EAE0',
+            terracotta: '#C86D51',
+            terracottaDark: '#A8543B',
+            sage: '#6B7F62',
+            sageDark: '#52634A',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom subtle textures and animations */
+    body {
+      background-color: #FAF6F0;
+      color: #2C1E16;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .glass-nav {
+      background: rgba(250, 246, 240, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .card-hover {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px -10px rgba(44, 30, 22, 0.14);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF6F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C86D51;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta selection:text-white overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY NAVIGATION BAR (Functional Navigation Menu + Mobile Hamburger) -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-espresso/10 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo with Custom Inline SVG Asset -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 rounded-2xl bg-espresso flex items-center justify-center shadow-md group-hover:bg-terracotta transition-colors">
+            <!-- Custom Hiraya Coffee Sun & Bean SVG Logo -->
+            <svg class="w-7 h-7 text-cream" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Hiraya Cafe Logo">
+              <circle cx="32" cy="20" r="7" stroke="currentColor" stroke-width="2.5" />
+              <path d="M32 6V10M20 11L22.5 13.5M44 11L41.5 13.5M15 20H19M45 20H49" stroke="#C86D51" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M16 32H44V41C44 48.732 37.732 55 30 55C22.268 55 16 48.732 16 41V32Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M44 35H48C50.7614 35 53 37.2386 53 40C53 42.7614 50.7614 45 48 45H44" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M12 58H48" stroke="#6B7F62" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif-display text-2xl font-bold tracking-tight text-espresso block leading-none">Hiraya Cafe</span>
+            <span class="text-[11px] uppercase tracking-widest text-terracotta font-semibold">Artisan Roastery & Bakery</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links (All 7 Rubric Sections) -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Primary Navigation">
+          <a href="#home" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold text-espresso hover:bg-latte hover:text-terracotta transition">Home</a>
+          <a href="#about" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold text-espresso hover:bg-latte hover:text-terracotta transition">About Us</a>
+          <a href="#menu" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold text-espresso hover:bg-latte hover:text-terracotta transition">Menu</a>
+          <a href="#gallery" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold text-espresso hover:bg-latte hover:text-terracotta transition">Gallery</a>
+          <a href="#services" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold text-espresso hover:bg-latte hover:text-terracotta transition">Services & Resources</a>
+          <a href="#contact" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold text-espresso hover:bg-latte hover:text-terracotta transition">Contact Us</a>
+          <a href="#references" class="nav-link px-3 py-2 rounded-xl text-sm font-semibold text-espresso hover:bg-latte hover:text-terracotta transition">References</a>
+        </nav>
+
+        <!-- Action Buttons: Preview Order Tray + Mobile Menu Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="openTrayBtn" type="button" class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-espresso text-cream text-sm font-semibold hover:bg-terracotta transition shadow-sm cursor-pointer">
+            <i class="fa-solid fa-mug-hot text-terracotta group-hover:text-white"></i>
+            <span class="hidden sm:inline">Order Tray</span>
+            <span id="trayCountBadge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-bold rounded-full bg-terracotta text-white">0</span>
+          </button>
+
+          <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="lg:hidden p-3 rounded-2xl bg-latte text-espresso hover:bg-espresso hover:text-cream transition">
+            <i id="mobileMenuIcon" class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-espresso/10 bg-cream px-4 pt-3 pb-5 space-y-1 shadow-xl">
+      <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-espresso hover:bg-latte">1. Home</a>
+      <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-espresso hover:bg-latte">2. About Us & Team</a>
+      <a href="#menu" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-espresso hover:bg-latte">3. Menu (Main Content)</a>
+      <a href="#gallery" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-espresso hover:bg-latte">4. Gallery & Media</a>
+      <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-espresso hover:bg-latte">5. Services & Resources</a>
+      <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-espresso hover:bg-latte">6. Contact Us</a>
+      <a href="#references" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-espresso hover:bg-latte">7. References</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: HOME (Welcoming Hero + Featured Highlights)                -->
+    <!-- ===================================================================== -->
+    <section id="home" class="relative overflow-hidden pt-10 pb-20 lg:pt-16 lg:pb-28">
+      <!-- Decorative Warm Organic SVG Backdrop -->
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-terracotta/10 blur-3xl pointer-events-none"></div>
+      <div class="absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-sage/15 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Hero Left Column -->
+          <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-latte border border-espresso/10 text-espresso text-xs sm:text-sm font-semibold">
+              <span class="w-2 h-2 rounded-full bg-sage animate-ping"></span>
+              <span>Proudly Brewing 100% Philippine Highland Beans</span>
+            </div>
+
+            <h1 class="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-bold text-espresso leading-[1.12]">
+              Where Every Sip <span class="text-terracotta italic">Sparks a Dream.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-espresso/80 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+              Welcome to <strong>Hiraya Cafe</strong>—an artisanal neighborhood coffee house and bakery rooted in Filipino warmth. Experience single-origin Benguet &amp; Sagada brews paired with freshly baked sourdough pastries in a sunlit sanctuary.
+            </p>
+
+            <!-- Primary CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-terracotta text-white font-semibold text-base shadow-lg shadow-terracotta/25 hover:bg-terracottaDark transition">
+                <span>Explore Our Menu</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+              <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-espresso text-cream font-semibold text-base hover:bg-roast transition">
+                <i class="fa-regular fa-calendar-check text-terracotta"></i>
+                <span>Reserve a Table</span>
+              </a>
+            </div>
+
+            <!-- Key Cafe Highlights -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-espresso/10">
+              <div>
+                <p class="font-serif-display text-2xl sm:text-3xl font-bold text-espresso">100%</p>
+                <p class="text-xs sm:text-sm text-espresso/70 font-medium">Local Cordillera Beans</p>
+              </div>
+              <div>
+                <p class="font-serif-display text-2xl sm:text-3xl font-bold text-terracotta">4.9 ★</p>
+                <p class="text-xs sm:text-sm text-espresso/70 font-medium">Community Rated</p>
+              </div>
+              <div>
+                <p class="font-serif-display text-2xl sm:text-3xl font-bold text-sage">7 AM – 10 PM</p>
+                <p class="text-xs sm:text-sm text-espresso/70 font-medium">Open Daily + Wi-Fi</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Column: Editorial Photo Collage + Floating Badge -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] bg-latte">
+              <img
+                src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80"
+                onerror="this.src='https://placehold.co/800x600/2C1E16/FAF6F0?text=Hiraya+Cafe+Signature+Latte'"
+                alt="Artisanal latte art poured in a ceramic cup at Hiraya Cafe"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso/60 via-transparent to-transparent"></div>
+              <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between text-white">
+                <div>
+                  <span class="text-xs uppercase tracking-wider bg-terracotta px-3 py-1 rounded-full font-semibold">House Favorite</span>
+                  <h2 class="font-serif-display text-xl sm:text-2xl font-bold mt-2">Hiraya Ube Muscovado Latte</h2>
+                </div>
+                <span class="text-lg font-bold bg-espresso/80 backdrop-blur-sm px-3.5 py-1.5 rounded-xl">₱165</span>
+              </div>
+            </div>
+
+            <!-- Floating Craft Badge -->
+            <div class="hidden sm:flex items-center gap-3 bg-white p-4 rounded-2xl shadow-xl border border-espresso/10 absolute -bottom-6 -left-6 animate-float">
+              <div class="w-12 h-12 rounded-xl bg-sage/15 text-sage flex items-center justify-center text-xl">
+                <i class="fa-solid fa-seedling"></i>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-sage">Direct Trade Harvest</p>
+                <p class="text-sm font-bold text-espresso">Atok, Benguet &amp; Sagada</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: ABOUT US (Story, Mission & Meet the 5 Group Members)       -->
+    <!-- ===================================================================== -->
+    <section id="about" class="py-20 bg-latte/70 border-y border-espresso/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Story & Website Purpose -->
+        <div class="grid lg:grid-cols-12 gap-12 items-center mb-20">
+          <div class="lg:col-span-5">
+            <div class="relative rounded-[2rem] overflow-hidden shadow-xl border-4 border-white aspect-[4/5]">
+              <img
+                src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80"
+                onerror="this.src='https://placehold.co/600x750/6B7F62/FAF6F0?text=Cozy+Interior+of+Hiraya+Cafe'"
+                alt="Warm wooden interior and sunlit seating of Hiraya Cafe"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-6">
+            <span class="inline-block px-3.5 py-1.5 rounded-full bg-terracotta/15 text-terracotta text-xs font-bold uppercase tracking-widest">Our Story &amp; Purpose</span>
+            <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-espresso leading-tight">
+              Rooted in Filipino Heritage, Crafted for Modern Dreamers
+            </h2>
+            <p class="text-espresso/80 leading-relaxed text-base">
+              In ancient Tagalog, <strong>“Hiraya”</strong> means <em>the fruit of one’s hopes, dreams, and aspirations</em>. Founded with a mission to uplift local Cordillera coffee farmers, Hiraya Cafe transforms ethically harvested Benguet Arabica and Batangas Liberica (Barako) into unforgettable daily rituals.
+            </p>
+            <p class="text-espresso/80 leading-relaxed text-base">
+              <strong>Purpose of This Website:</strong> Created as our Small Business Website project, this digital storefront connects our local community with Hiraya Cafe’s menu, study lounge reservations, event catering services, and coffee brewing guides—making artisanal Filipino coffee accessible with a single click.
+            </p>
+
+            <!-- 3 Core Pillars -->
+            <div class="grid sm:grid-cols-3 gap-4 pt-3">
+              <div class="p-4 rounded-2xl bg-cream border border-espresso/10">
+                <i class="fa-solid fa-hand-holding-heart text-terracotta text-xl mb-2"></i>
+                <h3 class="font-bold text-espresso text-sm">Ethical Sourcing</h3>
+                <p class="text-xs text-espresso/75 mt-1">Fair-trade partnerships with highland smallholder growers.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-cream border border-espresso/10">
+                <i class="fa-solid fa-bread-slice text-sage text-xl mb-2"></i>
+                <h3 class="font-bold text-espresso text-sm">Small-Batch Bakes</h3>
+                <p class="text-xs text-espresso/75 mt-1">Baked every 5:00 AM using local muscovado &amp; tablea.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-cream border border-espresso/10">
+                <i class="fa-solid fa-people-roof text-espresso text-xl mb-2"></i>
+                <h3 class="font-bold text-espresso text-sm">Third-Place Haven</h3>
+                <p class="text-xs text-espresso/75 mt-1">Welcoming space for students, creatives, and families.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Meet the Team Showcase (All 5 Group Members & Assigned Project Roles) -->
+        <div class="bg-cream rounded-[2rem] p-6 sm:p-10 lg:p-12 border border-espresso/10 shadow-sm">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="inline-block px-3.5 py-1.5 rounded-full bg-sage/15 text-sageDark text-xs font-bold uppercase tracking-widest">The Creators Behind Hiraya Cafe</span>
+            <h3 class="font-serif-display text-2xl sm:text-3xl font-bold text-espresso mt-3">Meet Our Project Team</h3>
+            <p class="text-sm sm:text-base text-espresso/75 mt-2">
+              Each member contributed to the research, visual design, development, and quality assurance of the Hiraya Cafe small business website.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            <!-- Member 1: Hansel Mae P. Albis -->
+            <div class="card-hover bg-white rounded-2xl p-5 border border-espresso/10 text-center flex flex-col justify-between">
+              <div>
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center font-serif-display text-xl font-bold mb-4">
+                  HA
+                </div>
+                <span class="inline-block px-2.5 py-1 rounded-full bg-espresso text-cream text-[11px] font-semibold mb-2">Project Leader</span>
+                <h4 class="font-bold text-espresso text-base leading-snug">Hansel Mae P. Albis</h4>
+                <p class="text-xs text-espresso/70 mt-2 leading-relaxed">
+                  Oversees overall project timeline, team coordination, milestone tracking, and business concept alignment.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-espresso/10 text-xs font-semibold text-terracotta">
+                <i class="fa-solid fa-crown mr-1"></i> Team Lead
+              </div>
+            </div>
+
+            <!-- Member 2: Nicole Ann A. Compra -->
+            <div class="card-hover bg-white rounded-2xl p-5 border border-espresso/10 text-center flex flex-col justify-between">
+              <div>
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-sage/15 text-sageDark flex items-center justify-center font-serif-display text-xl font-bold mb-4">
+                  NC
+                </div>
+                <span class="inline-block px-2.5 py-1 rounded-full bg-sage text-white text-[11px] font-semibold mb-2">Content Researcher</span>
+                <h4 class="font-bold text-espresso text-base leading-snug">Nicole Ann A. Compra</h4>
+                <p class="text-xs text-espresso/70 mt-2 leading-relaxed">
+                  Gathers authentic Philippine coffee origins, menu descriptions, pricing details, and academic references.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-espresso/10 text-xs font-semibold text-sageDark">
+                <i class="fa-solid fa-book-open mr-1"></i> Copy &amp; Research
+              </div>
+            </div>
+
+            <!-- Member 3: Sean Aaron R. Cater -->
+            <div class="card-hover bg-white rounded-2xl p-5 border border-espresso/10 text-center flex flex-col justify-between">
+              <div>
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center font-serif-display text-xl font-bold mb-4">
+                  SC
+                </div>
+                <span class="inline-block px-2.5 py-1 rounded-full bg-terracotta text-white text-[11px] font-semibold mb-2">Website Designer</span>
+                <h4 class="font-bold text-espresso text-base leading-snug">Sean Aaron R. Cater</h4>
+                <p class="text-xs text-espresso/70 mt-2 leading-relaxed">
+                  Plans the warm color palette, typography pairings, visual hierarchy, custom graphics, and responsive layout.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-espresso/10 text-xs font-semibold text-terracotta">
+                <i class="fa-solid fa-palette mr-1"></i> UI/UX &amp; Aesthetics
+              </div>
+            </div>
+
+            <!-- Member 4: Ezhra Manuel G. Cantero -->
+            <div class="card-hover bg-white rounded-2xl p-5 border border-espresso/10 text-center flex flex-col justify-between">
+              <div>
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-espresso/10 text-espresso flex items-center justify-center font-serif-display text-xl font-bold mb-4">
+                  EC
+                </div>
+                <span class="inline-block px-2.5 py-1 rounded-full bg-espresso text-cream text-[11px] font-semibold mb-2">Website Developer</span>
+                <h4 class="font-bold text-espresso text-base leading-snug">Ezhra Manuel G. Cantero</h4>
+                <p class="text-xs text-espresso/70 mt-2 leading-relaxed">
+                  Builds interactive menu filters, order tray state logic, lightbox gallery, navigation, and form validation.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-espresso/10 text-xs font-semibold text-espresso">
+                <i class="fa-solid fa-code mr-1"></i> Frontend &amp; Logic
+              </div>
+            </div>
+
+            <!-- Member 5: Althea Christille Gabisan -->
+            <div class="card-hover bg-white rounded-2xl p-5 border border-espresso/10 text-center flex flex-col justify-between">
+              <div>
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-sage/15 text-sageDark flex items-center justify-center font-serif-display text-xl font-bold mb-4">
+                  AG
+                </div>
+                <span class="inline-block px-2.5 py-1 rounded-full bg-sage text-white text-[11px] font-semibold mb-2">Quality Checker / Presenter</span>
+                <h4 class="font-bold text-espresso text-base leading-snug">Althea Christille Gabisan</h4>
+                <p class="text-xs text-espresso/70 mt-2 leading-relaxed">
+                  Audits mobile responsiveness, verifies all links and rubric requirements, and leads the live website demo.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-espresso/10 text-xs font-semibold text-sageDark">
+                <i class="fa-solid fa-circle-check mr-1"></i> QA &amp; Presentation
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: MENU (Main Content - Filterable Categories + Order Tray)   -->
+    <!-- ===================================================================== -->
+    <section id="menu" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="inline-block px-3.5 py-1.5 rounded-full bg-terracotta/15 text-terracotta text-xs font-bold uppercase tracking-widest">Artisanal Offerings</span>
+          <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-espresso mt-3">Handcrafted Cafe Menu</h2>
+          <p class="text-espresso/75 mt-2 text-sm sm:text-base">
+            Filter by category and add favorites to your <strong>Order Preview Tray</strong> to estimate your visit or pickup order.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10" role="tablist" aria-label="Menu Categories">
+          <button type="button" data-filter="all" class="menu-filter-btn active px-5 py-2.5 rounded-2xl text-sm font-semibold bg-espresso text-cream shadow-sm transition cursor-pointer">
+            All Offerings
+          </button>
+          <button type="button" data-filter="espresso" class="menu-filter-btn px-5 py-2.5 rounded-2xl text-sm font-semibold bg-latte text-espresso hover:bg-espresso/10 transition cursor-pointer">
+            Signature Espresso
+          </button>
+          <button type="button" data-filter="filipino" class="menu-filter-btn px-5 py-2.5 rounded-2xl text-sm font-semibold bg-latte text-espresso hover:bg-espresso/10 transition cursor-pointer">
+            Filipino Specialties
+          </button>
+          <button type="button" data-filter="pastries" class="menu-filter-btn px-5 py-2.5 rounded-2xl text-sm font-semibold bg-latte text-espresso hover:bg-espresso/10 transition cursor-pointer">
+            Artisanal Pastries
+          </button>
+          <button type="button" data-filter="brunch" class="menu-filter-btn px-5 py-2.5 rounded-2xl text-sm font-semibold bg-latte text-espresso hover:bg-espresso/10 transition cursor-pointer">
+            All-Day Brunch
+          </button>
+        </div>
+
+        <!-- Dynamic Menu Grid (Populated via JS) -->
+        <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4: GALLERY & MULTIMEDIA (6+ Visual Assets + Lightbox + Video) -->
+    <!-- ===================================================================== -->
+    <section id="gallery" class="py-20 bg-espresso text-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span class="inline-block px-3.5 py-1.5 rounded-full bg-terracotta/25 text-terracotta text-xs font-bold uppercase tracking-widest">Visual Stories &amp; Craft</span>
+            <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-cream mt-3">Inside Hiraya Cafe</h2>
+            <p class="text-cream/75 mt-2 max-w-xl text-sm sm:text-base">
+              Click any photograph or custom emblem to inspect in full screen, or watch our slow-bar pour-over brewing showcase below.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2 text-xs text-cream/70 bg-roast px-4 py-2.5 rounded-2xl border border-cream/10">
+            <i class="fa-solid fa-expand text-terracotta"></i>
+            <span>Interactive Lightbox Gallery (6 Curated Visuals)</span>
+          </div>
+        </div>
+
+        <!-- 6-Item Gallery Grid (5 High-Res Photos + 1 Custom Vector Brand Stamp) -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+          <!-- Gallery Item 1 -->
+          <div onclick="openLightbox('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80', 'Morning Espresso Bar', 'Precision extraction using medium-dark roasted Benguet Arabica beans.')" class="group relative rounded-2xl overflow-hidden aspect-[4/3] cursor-pointer border border-cream/15 bg-roast">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x600/432E22/FAF6F0?text=Espresso+Bar'" alt="Barista crafting espresso drinks" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/20 to-transparent opacity-90 group-hover:opacity-100 transition p-5 flex flex-col justify-end">
+              <span class="text-xs text-terracotta font-bold uppercase">Slow Bar</span>
+              <h3 class="font-serif-display text-lg font-bold">Morning Espresso Craft</h3>
+            </div>
+          </div>
+
+          <!-- Gallery Item 2 -->
+          <div onclick="openLightbox('https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80', 'Artisanal Sourdough & Pastries', 'Freshly baked every dawn with cultured butter and organic Philippine muscovado.')" class="group relative rounded-2xl overflow-hidden aspect-[4/3] cursor-pointer border border-cream/15 bg-roast">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x600/432E22/FAF6F0?text=Artisanal+Pastries'" alt="Freshly baked artisanal croissants and sourdough" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/20 to-transparent opacity-90 group-hover:opacity-100 transition p-5 flex flex-col justify-end">
+              <span class="text-xs text-terracotta font-bold uppercase">In-House Bakery</span>
+              <h3 class="font-serif-display text-lg font-bold">Golden Sourdough &amp; Viennoiserie</h3>
+            </div>
+          </div>
+
+          <!-- Gallery Item 3 -->
+          <div onclick="openLightbox('https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1200&q=80', 'Cordillera Pour-Over Station', 'Single-origin Sagada washed process brewed with V60 ceramic drippers.')" class="group relative rounded-2xl overflow-hidden aspect-[4/3] cursor-pointer border border-cream/15 bg-roast">
+            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x600/432E22/FAF6F0?text=Pour+Over+Station'" alt="Pour over coffee brewing process" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/20 to-transparent opacity-90 group-hover:opacity-100 transition p-5 flex flex-col justify-end">
+              <span class="text-xs text-terracotta font-bold uppercase">Single Origin</span>
+              <h3 class="font-serif-display text-lg font-bold">Sagada V60 Pour-Over</h3>
+            </div>
+          </div>
+
+          <!-- Gallery Item 4 -->
+          <div onclick="openLightbox('https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=1200&q=80', 'Sunlit Study & Lounge Corner', 'Ergonomic wooden tables, lush indoor plants, and high-speed fiber Wi-Fi.')" class="group relative rounded-2xl overflow-hidden aspect-[4/3] cursor-pointer border border-cream/15 bg-roast">
+            <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x600/432E22/FAF6F0?text=Study+Lounge'" alt="Cozy cafe seating area with warm lighting" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/20 to-transparent opacity-90 group-hover:opacity-100 transition p-5 flex flex-col justify-end">
+              <span class="text-xs text-terracotta font-bold uppercase">Ambiance</span>
+              <h3 class="font-serif-display text-lg font-bold">Sunlit Reading &amp; Study Nook</h3>
+            </div>
+          </div>
+
+          <!-- Gallery Item 5 -->
+          <div onclick="openLightbox('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1200&q=80', 'Small-Batch Roasted Beans', 'Freshly roasted weekly to preserve bright citrus, cacao, and nutty notes.')" class="group relative rounded-2xl overflow-hidden aspect-[4/3] cursor-pointer border border-cream/15 bg-roast">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x600/432E22/FAF6F0?text=Roasted+Beans'" alt="Close up of freshly roasted coffee beans" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/20 to-transparent opacity-90 group-hover:opacity-100 transition p-5 flex flex-col justify-end">
+              <span class="text-xs text-terracotta font-bold uppercase">Roastery</span>
+              <h3 class="font-serif-display text-lg font-bold">Small-Batch Cordillera Roast</h3>
+            </div>
+          </div>
+
+          <!-- Gallery Item 6: Custom Vector Brand Emblem Graphic -->
+          <div class="rounded-2xl overflow-hidden aspect-[4/3] border border-cream/15 bg-gradient-to-br from-roast to-espresso p-6 flex flex-col items-center justify-center text-center relative">
+            <svg class="w-28 h-28 mb-3" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Hiraya Cafe Heritage Seal">
+              <circle cx="60" cy="60" r="54" stroke="#C86D51" stroke-width="2" stroke-dasharray="6 4" />
+              <circle cx="60" cy="60" r="46" stroke="#FAF6F0" stroke-width="1.5" stroke-opacity="0.4" />
+              <path d="M38 62C38 49.85 47.85 40 60 40C72.15 40 82 49.85 82 62" stroke="#6B7F62" stroke-width="3" stroke-linecap="round" />
+              <ellipse cx="60" cy="66" rx="14" ry="18" transform="rotate(-20 60 66)" fill="#C86D51" />
+              <path d="M54 51C60 60 60 72 66 81" stroke="#2C1E16" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+            <span class="text-[11px] uppercase tracking-widest text-terracotta font-bold">Original Vector Asset</span>
+            <h3 class="font-serif-display text-lg font-bold text-cream mt-1">Hiraya Heritage Roastery Seal</h3>
+            <p class="text-xs text-cream/70 mt-1">Custom SVG emblem designed for our cups &amp; packaging.</p>
+          </div>
+        </div>
+
+        <!-- Embedded Multimedia Element (Rubric Requirement: At least 1 multimedia/video element) -->
+        <div class="bg-roast rounded-[2rem] p-6 sm:p-8 lg:p-10 border border-cream/15">
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5 space-y-4">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage/25 text-sage text-xs font-bold uppercase tracking-wider">
+                <i class="fa-solid fa-film"></i> Multimedia Feature
+              </span>
+              <h3 class="font-serif-display text-2xl sm:text-3xl font-bold text-cream">
+                The Art of the Slow Pour
+              </h3>
+              <p class="text-cream/80 text-sm sm:text-base leading-relaxed">
+                Step inside our morning ritual. Watch how our baristas bloom freshly ground Sagada Arabica at 93°C to unlock sweet notes of dried mango, cacao nibs, and caramel.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <span class="px-3 py-1.5 rounded-xl bg-espresso text-xs text-cream/85 border border-cream/10">
+                  <i class="fa-solid fa-temperature-half text-terracotta mr-1.5"></i>93°C Brew Temp
+                </span>
+                <span class="px-3 py-1.5 rounded-xl bg-espresso text-xs text-cream/85 border border-cream/10">
+                  <i class="fa-solid fa-stopwatch text-sage mr-1.5"></i>2:45 Extraction
+                </span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <!-- Responsive HTML5 Video Player with Reliable Public Domain/Creative Commons Coffee Video + Poster Fallback -->
+              <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-cream/20 bg-espresso aspect-video">
+                <video
+                  controls
+                  preload="metadata"
+                  poster="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=80"
+                  class="w-full h-full object-cover"
+                >
+                  <source src="https://assets.mixkit.co/videos/preview/mixkit-pouring-coffee-into-a-cup-in-slow-motion-41566-large.mp4" type="video/mp4" />
+                  Your browser does not support the HTML5 video tag.
+                </video>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 5: SERVICES & RESOURCES (Catering, Coworking & Guides/Links)  -->
+    <!-- ===================================================================== -->
+    <section id="services" class="py-20 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="inline-block px-3.5 py-1.5 rounded-full bg-sage/15 text-sageDark text-xs font-bold uppercase tracking-widest">Beyond the Cup</span>
+          <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-espresso mt-3">Services &amp; Coffee Resources</h2>
+          <p class="text-espresso/75 mt-2 text-sm sm:text-base">
+            From mobile espresso bars for your celebrations to free home-brewing guides and Philippine coffee industry links.
+          </p>
+        </div>
+
+        <!-- 3 Core Business Services -->
+        <div class="grid md:grid-cols-3 gap-7 mb-14">
+          <!-- Service 1 -->
+          <div class="card-hover bg-white rounded-[2rem] p-7 border border-espresso/10 flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center text-2xl mb-5">
+                <i class="fa-solid fa-cart-flatbed-suitcase"></i>
+              </div>
+              <h3 class="font-serif-display text-2xl font-bold text-espresso">Mobile Espresso Bar</h3>
+              <p class="text-sm text-espresso/75 mt-3 leading-relaxed">
+                Bring Hiraya Cafe to weddings, school fairs, and corporate events. Includes two baristas, custom cup sleeves, and unlimited handcrafted espresso &amp; non-coffee drinks for 3 hours.
+              </p>
+              <ul class="mt-4 space-y-2 text-xs font-medium text-espresso/80">
+                <li><i class="fa-solid fa-check text-sage mr-2"></i>Packages starting at ₱12,500 (50 guests)</li>
+                <li><i class="fa-solid fa-check text-sage mr-2"></i>Custom event menu signage included</li>
+              </ul>
+            </div>
+            <a href="#contact" onclick="prefillInquiry('Mobile Espresso Bar Catering')" class="mt-6 inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-espresso text-cream text-sm font-semibold hover:bg-terracotta transition">
+              <span>Inquire About Catering</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="card-hover bg-white rounded-[2rem] p-7 border border-espresso/10 flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-sage/15 text-sageDark flex items-center justify-center text-2xl mb-5">
+                <i class="fa-solid fa-laptop-file"></i>
+              </div>
+              <h3 class="font-serif-display text-2xl font-bold text-espresso">Study &amp; Coworking Hub</h3>
+              <p class="text-sm text-espresso/75 mt-3 leading-relaxed">
+                Need a focused space for thesis writing or group brainstorming? Reserve our upstairs acoustic-treated mezzanine with power outlets at every seat and 300 Mbps fiber internet.
+              </p>
+              <ul class="mt-4 space-y-2 text-xs font-medium text-espresso/80">
+                <li><i class="fa-solid fa-check text-sage mr-2"></i>₱250 Study Pass (includes 1 drink + 4 hrs Wi-Fi)</li>
+                <li><i class="fa-solid fa-check text-sage mr-2"></i>Group table for up to 8 students available</li>
+              </ul>
+            </div>
+            <a href="#contact" onclick="prefillInquiry('Study & Coworking Table Reservation')" class="mt-6 inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-sage text-white text-sm font-semibold hover:bg-sageDark transition">
+              <span>Book a Study Table</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="card-hover bg-white rounded-[2rem] p-7 border border-espresso/10 flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-espresso/10 text-espresso flex items-center justify-center text-2xl mb-5">
+                <i class="fa-solid fa-bag-shopping"></i>
+              </div>
+              <h3 class="font-serif-display text-2xl font-bold text-espresso">Whole Bean Subscriptions</h3>
+              <p class="text-sm text-espresso/75 mt-3 leading-relaxed">
+                Enjoy freshly roasted Benguet, Sagada, or Kapeng Barako delivered straight to your doorstep every two weeks—ground to match your V60, French Press, or espresso machine.
+              </p>
+              <ul class="mt-4 space-y-2 text-xs font-medium text-espresso/80">
+                <li><i class="fa-solid fa-check text-sage mr-2"></i>250g &amp; 500g resealable valve bags</li>
+                <li><i class="fa-solid fa-check text-sage mr-2"></i>Free brewing ratio card with every bag</li>
+              </ul>
+            </div>
+            <a href="#menu" class="mt-6 inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-latte text-espresso text-sm font-semibold hover:bg-espresso hover:text-cream transition">
+              <span>Browse Beans &amp; Drinks</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Educational Resources & Useful External Hyperlinks -->
+        <div class="bg-latte rounded-[2rem] p-6 sm:p-8 lg:p-10 border border-espresso/10">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-xl">
+              <h3 class="font-serif-display text-2xl font-bold text-espresso">Coffee Lover’s Resource Library</h3>
+              <p class="text-sm text-espresso/75 mt-1">
+                Explore helpful guides and official Philippine coffee organizations we support.
+              </p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 w-full lg:w-auto">
+              <a href="https://philcoffeeboard.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-white border border-espresso/10 hover:border-terracotta transition text-sm font-semibold text-espresso">
+                <i class="fa-solid fa-arrow-up-right-from-square text-terracotta"></i>
+                <span>Philippine Coffee Board</span>
+              </a>
+              <a href="https://sca.coffee/research" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-white border border-espresso/10 hover:border-terracotta transition text-sm font-semibold text-espresso">
+                <i class="fa-solid fa-arrow-up-right-from-square text-sage"></i>
+                <span>Specialty Coffee Assoc.</span>
+              </a>
+              <button type="button" onclick="openBrewGuideModal()" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-espresso text-cream hover:bg-terracotta transition text-sm font-semibold cursor-pointer">
+                <i class="fa-solid fa-mug-saucer text-terracotta"></i>
+                <span>Hiraya V60 Brew Guide</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 6: CONTACT US (Interactive Form, Location & Operating Hours)  -->
+    <!-- ===================================================================== -->
+    <section id="contact" class="py-20 bg-latte/70 border-t border-espresso/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <!-- Left Info Column -->
+          <div class="lg:col-span-5 space-y-6">
+            <span class="inline-block px-3.5 py-1.5 rounded-full bg-terracotta/15 text-terracotta text-xs font-bold uppercase tracking-widest">Visit or Message Us</span>
+            <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-espresso">Let’s Share a Cup Together</h2>
+            <p class="text-espresso/80 text-sm sm:text-base leading-relaxed">
+              Reserve a cozy corner table, inquire about mobile espresso bar catering, or send feedback to our baristas. We respond within 2 business hours.
+            </p>
+
+            <div class="space-y-4 pt-2">
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream border border-espresso/10">
+                <div class="w-10 h-10 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0 mt-0.5">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-espresso text-sm">Cafe Address</h3>
+                  <p class="text-xs sm:text-sm text-espresso/75 mt-0.5">148 Sumulong Highway, Brgy. Sta. Cruz, Antipolo City, Rizal / Metro Manila</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream border border-espresso/10">
+                <div class="w-10 h-10 rounded-xl bg-sage/15 text-sageDark flex items-center justify-center shrink-0 mt-0.5">
+                  <i class="fa-regular fa-clock"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-espresso text-sm">Operating Hours</h3>
+                  <p class="text-xs sm:text-sm text-espresso/75 mt-0.5">Monday – Friday: 7:00 AM – 10:00 PM<br/>Saturday – Sunday: 6:30 AM – 11:00 PM</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream border border-espresso/10">
+                <div class="w-10 h-10 rounded-xl bg-espresso/10 text-espresso flex items-center justify-center shrink-0 mt-0.5">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-espresso text-sm">Direct Contact &amp; Socials</h3>
+                  <p class="text-xs sm:text-sm text-espresso/75 mt-0.5">hello@hirayacafe.ph &bull; +63 (02) 8555-0194</p>
+                  <div class="flex items-center gap-3 mt-2.5">
+                    <a href="#contact" aria-label="Instagram" class="w-8 h-8 rounded-lg bg-espresso text-cream flex items-center justify-center hover:bg-terracotta transition"><i class="fa-brands fa-instagram text-sm"></i></a>
+                    <a href="#contact" aria-label="Facebook" class="w-8 h-8 rounded-lg bg-espresso text-cream flex items-center justify-center hover:bg-terracotta transition"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+                    <a href="#contact" aria-label="TikTok" class="w-8 h-8 rounded-lg bg-espresso text-cream flex items-center justify-center hover:bg-terracotta transition"><i class="fa-brands fa-tiktok text-sm"></i></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Reservation & Inquiry Form -->
+          <div class="lg:col-span-7 bg-white rounded-[2rem] p-6 sm:p-10 border border-espresso/10 shadow-lg">
+            <h3 class="font-serif-display text-2xl font-bold text-espresso mb-1">Table Reservation &amp; Inquiry Form</h3>
+            <p class="text-xs sm:text-sm text-espresso/70 mb-6">Fill out the details below and receive instant booking confirmation.</p>
+
+            <form id="contactForm" class="space-y-4" novalidate>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="guestName" class="block text-xs font-bold uppercase tracking-wider text-espresso mb-1.5">Full Name *</label>
+                  <input type="text" id="guestName" required placeholder="e.g., Juan Dela Cruz" class="w-full px-4 py-3 rounded-xl bg-cream border border-espresso/15 text-espresso text-sm focus:outline-none focus:border-terracotta" />
+                </div>
+                <div>
+                  <label for="guestEmail" class="block text-xs font-bold uppercase tracking-wider text-espresso mb-1.5">Email Address *</label>
+                  <input type="email" id="guestEmail" required placeholder="juan@example.com" class="w-full px-4 py-3 rounded-xl bg-cream border border-espresso/15 text-espresso text-sm focus:outline-none focus:border-terracotta" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="inquiryType" class="block text-xs font-bold uppercase tracking-wider text-espresso mb-1.5">Purpose *</label>
+                  <select id="inquiryType" class="w-full px-4 py-3 rounded-xl bg-cream border border-espresso/15 text-espresso text-sm focus:outline-none focus:border-terracotta">
+                    <option value="Cafe Table Reservation">Cafe Table Reservation</option>
+                    <option value="Study & Coworking Table Reservation">Study &amp; Coworking Table Reservation</option>
+                    <option value="Mobile Espresso Bar Catering">Mobile Espresso Bar Catering</option>
+                    <option value="General Question / Feedback">General Question / Feedback</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="visitDate" class="block text-xs font-bold uppercase tracking-wider text-espresso mb-1.5">Preferred Date &amp; Guests</label>
+                  <input type="text" id="visitDate" placeholder="e.g., Dec 12, 3:00 PM (4 Guests)" class="w-full px-4 py-3 rounded-xl bg-cream border border-espresso/15 text-espresso text-sm focus:outline-none focus:border-terracotta" />
+                </div>
+              </div>
+
+              <div>
+                <label for="guestMessage" class="block text-xs font-bold uppercase tracking-wider text-espresso mb-1.5">Special Requests or Message *</label>
+                <textarea id="guestMessage" rows="3" required placeholder="Let us know if you need power outlets, oat milk options, or event details..." class="w-full px-4 py-3 rounded-xl bg-cream border border-espresso/15 text-espresso text-sm focus:outline-none focus:border-terracotta"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-terracotta text-white font-semibold text-base hover:bg-terracottaDark transition shadow-md shadow-terracotta/20 cursor-pointer">
+                <i class="fa-solid fa-paper-plane mr-2"></i> Submit Reservation / Inquiry
+              </button>
+            </form>
+
+            <!-- Inline Confirmation Message Box (Replaces alert()) -->
+            <div id="formFeedback" class="hidden mt-5 p-4 rounded-2xl border text-sm"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 7: REFERENCES (Academic & Project Asset Citations)            -->
+    <!-- ===================================================================== -->
+    <section id="references" class="py-16 bg-cream border-t border-espresso/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-[2rem] p-6 sm:p-10 border border-espresso/10">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-espresso/10">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-sageDark">Project Documentation</span>
+              <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-espresso mt-1">References &amp; Asset Credits</h2>
+            </div>
+            <span class="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-latte text-espresso">Small Business Website Rubric</span>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-8 pt-6 text-xs sm:text-sm text-espresso/80 leading-relaxed">
+            <div class="space-y-3">
+              <h3 class="font-bold text-espresso uppercase tracking-wider text-xs">1. Coffee Origin &amp; Industry Information</h3>
+              <ul class="space-y-2 list-disc pl-5">
+                <li>
+                  Philippine Coffee Board Inc. (2025). <em>Philippine Coffee Varieties: Benguet Arabica, Sagada, and Batangas Barako</em>. Retrieved from <a href="https://philcoffeeboard.com/" target="_blank" rel="noopener noreferrer" class="text-terracotta underline hover:text-espresso">https://philcoffeeboard.com/</a>
+                </li>
+                <li>
+                  Specialty Coffee Association (SCA). (2025). <em>Pour-Over Brewing Standards &amp; Water Temperature Guidelines</em>. Retrieved from <a href="https://sca.coffee/research" target="_blank" rel="noopener noreferrer" class="text-terracotta underline hover:text-espresso">https://sca.coffee/research</a>
+                </li>
+              </ul>
+
+              <h3 class="font-bold text-espresso uppercase tracking-wider text-xs pt-2">2. Typography, Icons &amp; UI Frameworks</h3>
+              <ul class="space-y-2 list-disc pl-5">
+                <li>
+                  Google Fonts: <em>Playfair Display</em> (Claus Eggers Sørensen) &amp; <em>Plus Jakarta Sans</em> (Tokotype). <a href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer" class="text-terracotta underline hover:text-espresso">https://fonts.google.com/</a>
+                </li>
+                <li>
+                  Tailwind CSS Framework &amp; Font Awesome 6 Free Icon Library for responsive layout and UI iconography.
+                </li>
+              </ul>
+            </div>
+
+            <div class="space-y-3">
+              <h3 class="font-bold text-espresso uppercase tracking-wider text-xs">3. Photography, Video &amp; Custom Vector Assets</h3>
+              <ul class="space-y-2 list-disc pl-5">
+                <li>
+                  <strong>Hero &amp; Menu Coffee Photography:</strong> Curated royalty-free images sourced via Unsplash (<em>Nolan Issac, Nathan Dumlao, Tyler Nix, Chevanon Photography</em>) under the Unsplash License.
+                </li>
+                <li>
+                  <strong>Gallery &amp; Bakery Visuals:</strong> Artisanal sourdough and cafe interior photography sourced from Unsplash &amp; Pexels royalty-free collections.
+                </li>
+                <li>
+                  <strong>Multimedia Video Asset:</strong> <em>Pouring Coffee Into a Cup in Slow Motion</em> sourced via Mixkit Free Stock Video License (<a href="https://mixkit.co/" target="_blank" rel="noopener noreferrer" class="text-terracotta underline hover:text-espresso">https://mixkit.co/</a>).
+                </li>
+                <li>
+                  <strong>Brand Logo &amp; Roastery Seal:</strong> Original inline SVG vector graphics created specifically for Hiraya Cafe.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-espresso text-cream/80 py-12 border-t border-cream/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <p class="font-serif-display text-xl font-bold text-cream">Hiraya Cafe</p>
+        <p class="text-xs text-cream/65 mt-1">Where Every Sip Sparks a Dream &bull; Small Business Website Project</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4 text-xs font-medium">
+        <a href="#home" class="hover:text-terracotta transition">Home</a>
+        <a href="#about" class="hover:text-terracotta transition">About Us</a>
+        <a href="#menu" class="hover:text-terracotta transition">Menu</a>
+        <a href="#gallery" class="hover:text-terracotta transition">Gallery</a>
+        <a href="#services" class="hover:text-terracotta transition">Services</a>
+        <a href="#contact" class="hover:text-terracotta transition">Contact</a>
+        <a href="#references" class="hover:text-terracotta transition">References</a>
+      </div>
+      <p class="text-xs text-cream/60 text-center md:text-right">
+        &copy; 2026 Hiraya Cafe Group Project. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE ORDER PREVIEW TRAY DRAWER (Modal)                         -->
+  <!-- ===================================================================== -->
+  <div id="orderDrawer" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+    <div id="drawerBackdrop" class="absolute inset-0 bg-espresso/60 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-cream shadow-2xl flex flex-col justify-between p-6 overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-espresso/10">
+          <div>
+            <h3 class="font-serif-display text-2xl font-bold text-espresso">Your Order Tray</h3>
+            <p class="text-xs text-espresso/70">Preview items for dine-in or pickup</p>
+          </div>
+          <button id="closeTrayBtn" type="button" class="w-10 h-10 rounded-xl bg-latte text-espresso hover:bg-espresso hover:text-cream transition cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div id="trayItemsContainer" class="py-6 space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-espresso/10 space-y-4">
+        <div class="flex items-center justify-between text-base font-bold text-espresso">
+          <span>Estimated Total</span>
+          <span id="trayTotalAmount" class="text-xl text-terracotta">₱0</span>
+        </div>
+        <button id="confirmOrderBtn" type="button" class="w-full py-3.5 px-5 rounded-2xl bg-espresso text-cream font-semibold text-sm hover:bg-terracotta transition cursor-pointer">
+          Send Order to Table Reservation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- GALLERY LIGHTBOX MODAL                                                -->
+  <!-- ===================================================================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/90 backdrop-blur-sm">
+    <div class="relative max-w-3xl w-full bg-roast rounded-3xl overflow-hidden border border-cream/20 shadow-2xl">
+      <button onclick="closeLightbox()" type="button" aria-label="Close Lightbox" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-espresso/80 text-cream hover:bg-terracotta transition cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img id="lightboxImg" src="" alt="Expanded gallery preview" class="w-full max-h-[70vh] object-cover" />
+      <div class="p-6 text-cream">
+        <h3 id="lightboxTitle" class="font-serif-display text-2xl font-bold"></h3>
+        <p id="lightboxDesc" class="text-sm text-cream/80 mt-1"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- BREW GUIDE MODAL (Internal Resource Asset)                            -->
+  <!-- ===================================================================== -->
+  <div id="brewGuideModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/75 backdrop-blur-xs">
+    <div class="relative max-w-lg w-full bg-cream rounded-3xl p-6 sm:p-8 border border-espresso/15 shadow-2xl">
+      <button onclick="closeBrewGuideModal()" type="button" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-latte text-espresso hover:bg-espresso hover:text-cream transition cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Hiraya Home Barista Card</span>
+      <h3 class="font-serif-display text-2xl font-bold text-espresso mt-1">Sagada V60 Pour-Over Recipe</h3>
+      <div class="mt-4 space-y-3 text-sm text-espresso/85">
+        <div class="p-3 rounded-xl bg-latte flex justify-between font-semibold">
+          <span>Coffee Dose: 18g (Medium-Fine)</span>
+          <span>Water: 270g at 93°C</span>
+        </div>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>0:00 – 0:45 (Bloom):</strong> Pour 45g of water gently in circles and swirl to saturate all grounds.</li>
+          <li><strong>0:45 – 1:45 (First Pour):</strong> Slowly pour in concentric circles up to 160g total weight.</li>
+          <li><strong>1:45 – 2:45 (Final Pour):</strong> Top up to 270g, give a gentle swirl, and let drawdown finish cleanly.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. Curated Menu Dataset (Philippine Cafe Offerings with Verified Images & Fallbacks)
+    const menuItems = [
+      {
+        id: 1,
+        name: 'Hiraya Ube Muscovado Latte',
+        category: 'filipino',
+        price: 165,
+        tag: 'Bestseller',
+        desc: 'Velvety Benguet espresso layered over house-made purple yam halaya cream and organic muscovado.',
+        image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 2,
+        name: 'Batangas Barako Cold Brew',
+        category: 'filipino',
+        price: 150,
+        tag: '18-Hr Steep',
+        desc: 'Bold Liberica beans steeped slowly for 18 hours, finished with wild Bukidnon honey and calamansi zest.',
+        image: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 3,
+        name: 'Spanish Latte Cortado',
+        category: 'espresso',
+        price: 145,
+        tag: 'Signature',
+        desc: 'Double ristretto shot pulled from medium-roast Sagada Arabica balanced with silky condensed milk.',
+        image: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 4,
+        name: 'Salted Caramel Oat Flat White',
+        category: 'espresso',
+        price: 170,
+        tag: 'Dairy-Free Option',
+        desc: 'Micro-foamed barista oat milk poured over rich espresso with burnt caramel drizzle.',
+        image: 'https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 5,
+        name: 'Tablea Tsokolate Croissant',
+        category: 'pastries',
+        price: 135,
+        tag: 'Baked Fresh',
+        desc: '27-layer flaky French butter croissant filled with roasted Davao cacao tablea ganache.',
+        image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 6,
+        name: 'Queso de Bola Ensaymada',
+        category: 'pastries',
+        price: 125,
+        tag: 'Filipino Classic',
+        desc: 'Cloud-soft brioche swirl brushed with whipped butter, muscovado sugar, and aged Edam cheese.',
+        image: 'https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 7,
+        name: 'Longganisa & Garlic Sourdough',
+        category: 'brunch',
+        price: 245,
+        tag: 'All-Day Brunch',
+        desc: 'Toasted country sourdough topped with savory Vigan longganisa crumble, poached egg, and atchara.',
+        image: 'https://images.unsplash.com/photo-1525351484163-7529414342d8?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 8,
+        name: 'Avocado & Kesong Puti Tartine',
+        category: 'brunch',
+        price: 225,
+        tag: 'Vegetarian',
+        desc: 'Smashed Hass avocado, fresh Laguna carabao white cheese, cherry tomatoes, and chili flakes.',
+        image: 'https://images.unsplash.com/photo-1541519227354-08fa5d50c44d?auto=format&fit=crop&w=700&q=80',
+      },
+    ];
+
+    let orderTray = [];
+
+    // 2. Render Menu Cards
+    const menuGrid = document.getElementById('menuGrid');
+    function renderMenu(filter = 'all') {
+      const filtered = filter === 'all' ? menuItems : menuItems.filter(item => item.category === filter);
+      menuGrid.innerHTML = filtered.map(item => `
+        <article class="card-hover bg-white rounded-[1.75rem] overflow-hidden border border-espresso/10 flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[4/3] bg-latte overflow-hidden">
+              <img
+                src="${item.image}"
+                onerror="this.src='https://placehold.co/600x450/2C1E16/FAF6F0?text=${encodeURIComponent(item.name)}'"
+                alt="${item.name}"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-espresso/85 text-cream text-[11px] font-semibold backdrop-blur-xs">
+                ${item.tag}
+              </span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif-display text-lg font-bold text-espresso leading-snug">${item.name}</h3>
+                <span class="font-bold text-terracotta text-base shrink-0">₱${item.price}</span>
+              </div>
+              <p class="text-xs text-espresso/75 mt-2 leading-relaxed">${item.desc}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button
+              type="button"
+              onclick="addToTray(${item.id})"
+              class="w-full py-2.5 px-4 rounded-xl bg-latte text-espresso font-semibold text-xs hover:bg-terracotta hover:text-white transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <i class="fa-solid fa-plus"></i>
+              <span>Add to Order Tray</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Filter Button Listeners
+    document.querySelectorAll('.menu-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.menu-filter-btn').forEach(b => {
+          b.classList.remove('bg-espresso', 'text-cream', 'shadow-sm');
+          b.classList.add('bg-latte', 'text-espresso');
+        });
+        btn.classList.remove('bg-latte', 'text-espresso');
+        btn.classList.add('bg-espresso', 'text-cream', 'shadow-sm');
+        renderMenu(btn.dataset.filter);
+      });
+    });
+
+    // 3. Order Tray State & Drawer Controls
+    function addToTray(id) {
+      const product = menuItems.find(m => m.id === id);
+      if (!product) return;
+      const existing = orderTray.find(i => i.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        orderTray.push({ ...product, qty: 1 });
+      }
+      updateTrayUI();
+      openOrderDrawer();
+    }
+
+    function changeQty(id, delta) {
+      const idx = orderTray.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      orderTray[idx].qty += delta;
+      if (orderTray[idx].qty <= 0) {
+        orderTray.splice(idx, 1);
+      }
+      updateTrayUI();
+    }
+
+    function updateTrayUI() {
+      const totalItems = orderTray.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = orderTray.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      document.getElementById('trayCountBadge').textContent = totalItems;
+      document.getElementById('trayTotalAmount').textContent = `₱${totalPrice}`;
+
+      const container = document.getElementById('trayItemsContainer');
+      if (orderTray.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 px-4 rounded-2xl bg-latte/60 border border-dashed border-espresso/20">
+            <i class="fa-solid fa-mug-hot text-3xl text-espresso/40 mb-3"></i>
+            <p class="text-sm font-semibold text-espresso">Your tray is currently empty</p>
+            <p class="text-xs text-espresso/65 mt-1">Select drinks or pastries from our menu to preview your order.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = orderTray.map(item => `
+        <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border border-espresso/10">
+          <div>
+            <h4 class="font-bold text-sm text-espresso">${item.name}</h4>
+            <p class="text-xs text-terracotta font-semibold">₱${item.price} each</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-latte text-espresso font-bold hover:bg-espresso hover:text-cream transition cursor-pointer">-</button>
+            <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+            <button type="button" onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-latte text-espresso font-bold hover:bg-espresso hover:text-cream transition cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const orderDrawer = document.getElementById('orderDrawer');
+    function openOrderDrawer() {
+      orderDrawer.classList.remove('hidden');
+    }
+    function closeOrderDrawer() {
+      orderDrawer.classList.add('hidden');
+    }
+
+    document.getElementById('openTrayBtn').addEventListener('click', openOrderDrawer);
+    document.getElementById('closeTrayBtn').addEventListener('click', closeOrderDrawer);
+    document.getElementById('drawerBackdrop').addEventListener('click', closeOrderDrawer);
+
+    document.getElementById('confirmOrderBtn').addEventListener('click', () => {
+      if (orderTray.length === 0) {
+        closeOrderDrawer();
+        document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      const summary = orderTray.map(i => `${i.qty}x ${i.name}`).join(', ');
+      const total = orderTray.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('guestMessage').value = `Pre-Order Request (Est. ₱${total}): ${summary}`;
+      closeOrderDrawer();
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // 4. Mobile Hamburger Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      mobileMenuIcon.className = isHidden ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuIcon.className = 'fa-solid fa-bars text-lg';
+      });
+    });
+
+    // 5. Lightbox & Brew Guide Modals
+    function openLightbox(src, title, desc) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxTitle').textContent = title;
+      document.getElementById('lightboxDesc').textContent = desc;
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openBrewGuideModal() {
+      const modal = document.getElementById('brewGuideModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBrewGuideModal() {
+      const modal = document.getElementById('brewGuideModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 6. Service Inquiry Prefill & Contact Form Validation (No alert())
+    function prefillInquiry(type) {
+      const select = document.getElementById('inquiryType');
+      if (select) select.value = type;
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value.trim();
+      const email = document.getElementById('guestEmail').value.trim();
+      const type = document.getElementById('inquiryType').value;
+      const message = document.getElementById('guestMessage').value.trim();
+      const feedback = document.getElementById('formFeedback');
+
+      if (!name || !email || !email.includes('@') || !message) {
+        feedback.className = 'mt-5 p-4 rounded-2xl border border-terracotta bg-terracotta/10 text-espresso text-sm';
+        feedback.innerHTML = '<i class="fa-solid fa-circle-exclamation text-terracotta mr-2"></i>Please complete your name, valid email address, and message before submitting.';
+        feedback.classList.remove('hidden');
+        return;
+      }
+
+      feedback.className = 'mt-5 p-4 rounded-2xl border border-sage bg-sage/15 text-espresso text-sm';
+      feedback.innerHTML = `
+        <p class="font-bold text-sageDark"><i class="fa-solid fa-circle-check mr-2"></i>Salamat, ${name}!</p>
+        <p class="mt-1">Your <strong>${type}</strong> request has been received by Hiraya Cafe. We sent a confirmation copy to <strong>${email}</strong>.</p>
+      `;
+      feedback.classList.remove('hidden');
+      this.reset();
+    });
+
+    // Initialize Page State
+    renderMenu('all');
+    updateTrayUI();
+  </script>
+</body>
+</html>
